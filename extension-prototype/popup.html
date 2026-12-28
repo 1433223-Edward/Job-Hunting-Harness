@@ -8,23 +8,33 @@
     <script src="popup.js" defer></script>
   </head>
   <body>
-    <h1>Job Hunting Agent</h1>
-    <button id="read-button" type="button">读取当前页面</button>
-    <p id="status" role="status" aria-live="polite">打开网页后，点击按钮读取。</p>
+    <header>
+      <svg width="35" height="35" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <rect width="36" height="36" rx="11" fill="#a9f3d4"/>
+        <path d="M9 12h18v14H9zM14 12V9h8v3M9 18h18M18 16v5" stroke="#103b39" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+      <div><h1>求职助手</h1><span>Job Hunting Agent</span></div>
+      <button id="read-button" type="button">读取当前页面</button>
+    </header>
+    <p id="status" role="status" aria-live="polite">打开职位详情页后，点击「读取当前页面」。</p>
     <p id="error" role="alert" hidden></p>
     <main id="result" aria-busy="false">
-      <dl>
+      <section class="intro" aria-label="使用方法">
+        <div><span>1</span><div><h2>提取职位描述</h2><p>从当前页面定位职位详情，检查提取方式和截断提示。</p></div></div>
+        <div><span>2</span><div><h2>核对并复制</h2><p>检查摘要与正文，按需展开清洗前的原文。关闭弹窗后不保存。</p></div></div>
+      </section>
+      <details class="metadata">
+        <summary>页面信息与提取方式</summary>
+        <dl>
         <dt>页面标题</dt>
         <dd id="page-title">尚未读取</dd>
         <dt>页面 URL</dt>
         <dd id="page-url">尚未读取</dd>
         <dt>正文字符数量</dt>
         <dd id="character-count">尚未读取</dd>
-        <dt>截断情况</dt>
-        <dd id="truncation">尚未读取</dd>
-        <dt>提取模式</dt>
-        <dd id="extraction-mode">尚未读取</dd>
-      </dl>
+        </dl>
+      </details>
+      <p class="trace"><span id="extraction-mode">尚未读取</span> · <span id="truncation">尚未读取</span></p>
       <p id="quality-notice" role="status" hidden></p>
       <details id="structured-result" hidden>
         <summary>职位摘要</summary>
@@ -35,9 +45,11 @@
           <pre id="summary-text"></pre>
         </details>
       </details>
+      <section class="extracted">
       <label id="text-label" for="page-text">提取的正文文本</label>
       <textarea id="page-text" readonly placeholder="读取结果会显示在这里"></textarea>
       <button id="copy-button" type="button" disabled>复制提取文本</button>
+      </section>
       <details id="raw-result" hidden>
         <summary>查看清洗前原始提取结果</summary>
         <p id="raw-count"></p>
